@@ -12,7 +12,7 @@ export default function Main() {
   useEffect(() => {
     fetch("https://api.imgflip.com/get_memes")
       .then((res) => res.json())
-      .then((data) => setAllMemes(data.data));
+      .then((data) => setAllMemes(data.data.memes));
   }, []);
 
   function handleChange(event) {
@@ -24,8 +24,8 @@ export default function Main() {
   }
 
   function getNewMeme() {
-    let randomNumber = Math.floor(Math.random() * allMemes.memes.length);
-    let randomMemeUrl = allMemes.memes[randomNumber].url;
+    let randomNumber = Math.floor(Math.random() * allMemes.length);
+    let randomMemeUrl = allMemes[randomNumber].url;
 
     setMeme((prevMeme) => ({
       ...prevMeme,
